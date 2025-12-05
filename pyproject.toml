@@ -1,0 +1,47 @@
+[project]
+name = "template-env"  # Replace with your project name
+version = "0.1.0"
+description = "Add your description here"  # Replace with your project description
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "ipykernel>=7.1.0",
+]
+
+[project.optional-dependencies]
+"cpu" = [
+  "torch>=2.9.1",
+  "torchvision>=0.24.1",
+]
+"gpu" = [
+  "torch>=2.9.1",
+  "torchvision>=0.24.1",
+]
+
+[tool.uv]
+conflicts = [
+  [
+    { extra = "cpu" },
+    { extra = "gpu" },
+  ],
+]
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu130", extra = "gpu" },
+]
+torchvision = [
+  { index = "pytorch-cpu", extra = "cpu" },
+  { index = "pytorch-cu130", extra = "gpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
